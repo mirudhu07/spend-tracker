@@ -1,0 +1,198 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at left, #0b2a4a, transparent 60%),
+    radial-gradient(circle at right, #0b2a4a, transparent 60%),
+    linear-gradient(180deg, #050b14, #000);
+  min-height: 100vh;
+  padding: 20px;
+  color: #eaeaea;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  background: rgba(8,15,25,0.85);
+  backdrop-filter: blur(18px);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.9);
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.dashboard {
+  display: flex;
+  gap: 25px;
+}
+
+/* LEFT */
+.left {
+  flex: 2;
+}
+
+/* INPUT */
+.input-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: none;
+}
+
+button {
+  background: #0a84ff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* TOTAL */
+.total-card {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.total-card h1 {
+  font-size: 44px;
+}
+
+/* FINANCE */
+.finance-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* GLASS */
+.glass-card {
+  background: rgba(255,255,255,0.06);
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.verified {
+  background: #1fa37a;
+  color: black;
+}
+
+.sub {
+  background: #0a84ff;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  background: rgba(255,255,255,0.08);
+}
+
+tr:nth-child(even) {
+  background: rgba(255,255,255,0.03);
+}
+
+.delete-btn {
+  background: #b11226;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* RIGHT */
+ .right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding-top: 10px; /* pushes content slightly down */
+}
+
+/* SUMMARY */
+.summary-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.summary-item {
+  background: rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.summary-item p {
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+.summary-item h3 {
+  margin-top: 6px;
+}
+
+/* CHART */
+.chart-box {
+  background: rgba(255,255,255,0.04);
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 10px;
+  height: 360px;            /* 👈 KEY: forces chart area to grow */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* 👈 pushes chart down */
+}
+
+.chart-title {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+chart-box canvas {
+  height: 260px !important;  /* 👈 BIGGER chart */
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .dashboard {
+    flex-direction: column;
+  }
+}

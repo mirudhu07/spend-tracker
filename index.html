@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <h1 class="title">Expense Tracker</h1>
+
+  <div class="dashboard">
+
+    <!-- LEFT COLUMN -->
+    <div class="left">
+
+      <!-- INPUT -->
+      <div class="card input-card">
+        <input type="text" id="name" placeholder="Expense Name">
+        <input type="number" id="amount" placeholder="Amount (₹)">
+        <select id="category">
+          <option value="">Select Category</option>
+          <option>Food</option>
+          <option>Bills</option>
+          <option>Groceries</option>
+          <option>Travel</option>
+        </select>
+        <button onclick="addExpense()">Add Expense</button>
+      </div>
+
+      <!-- TOTAL SPENT -->
+      <div class="glass-card total-card">
+        <h4>TOTAL SPENT</h4>
+        <h1>₹ <span id="total">0</span></h1>
+      </div>
+
+      <!-- BANK & CARD -->
+      <div class="finance-cards">
+        <div class="glass-card">
+          <div class="card-header">
+            <span>BANK ACCOUNT</span>
+            <span class="badge verified">VERIFIED</span>
+          </div>
+          <h3>Chase Bank</h3>
+          <p class="muted">•••• •••• 6789</p>
+          <p class="muted small">Darrell Williamson</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <span>CREDIT CARD</span>
+            <span class="badge sub">SUBSCRIPTION</span>
+          </div>
+          <h3>Mastercard</h3>
+          <p class="muted">•••• •••• 6789</p>
+          <p class="muted small">Expires 10/2030</p>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <table>
+        <thead>
+          <tr>
+            <th>Expense</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="expense-list"></tbody>
+      </table>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right">
+
+      <!-- TOP SUMMARY -->
+      <div class="summary-box">
+        <div class="summary-item">
+          <p>Highest Spend</p>
+          <h3 id="highestCat">—</h3>
+        </div>
+        <div class="summary-item">
+          <p>Lowest Spend</p>
+          <h3 id="lowestCat">—</h3>
+        </div>
+        <div class="summary-item">
+          <p>Total Entries</p>
+          <h3 id="entryCount">0</h3>
+        </div>
+      </div>
+
+      <!-- BAR GRAPH (MOVED DOWN) -->
+      <div class="chart-box">
+        <h3 class="chart-title">Expense Distribution</h3>
+        <canvas id="expenseChart"></canvas>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
